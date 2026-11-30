@@ -62,6 +62,8 @@ section.on{display:block}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .m-look{transition:transform .3s}
 .think .m-look{transform:translate(5px,-7px)}
+:root[data-theme=dark] .m-line{stroke:#f2ede3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m-line{stroke:#f2ede3}}
 .happy .m-mouth{d:path("M90 113 L100 133 L110 113 Z")}
 .jump{animation:jump .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes jump{30%{transform:translateY(-22px) scale(1.04,.96)}60%{transform:translateY(0) scale(.96,1.04)}}
@@ -204,15 +206,15 @@ section{padding:4px 16px 40px}
 <svg viewBox="0 0 200 200" aria-hidden="true">
   <ellipse cx="100" cy="192" rx="54" ry="7" fill="#191612" opacity=".15"/>
   <g class="m-all">
-    <path d="M30 112q-18 22 2 50M170 112q18 22-2 50" fill="#a5916e" stroke="#191612" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M100 36C120 36 136 40 148 48L164 18L168 64C175 78 178 94 178 114C178 162 145 186 100 186C55 186 22 162 22 114C22 94 25 78 32 64L36 18L52 48C64 40 80 36 100 36Z" fill="#c3b191" stroke="#191612" stroke-width="4" stroke-linejoin="round"/>
+    <path class="m-line" d="M30 112q-18 22 2 50M170 112q18 22-2 50" fill="#3c372d" stroke="#191612" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M100 36C120 36 136 40 148 48L164 18L168 64C175 78 178 94 178 114C178 162 145 186 100 186C55 186 22 162 22 114C22 94 25 78 32 64L36 18L52 48C64 40 80 36 100 36Z" class="m-line" fill="#191612" stroke="#191612" stroke-width="4" stroke-linejoin="round"/>
     <ellipse cx="100" cy="150" rx="46" ry="32" fill="#f2ede3"/>
     <path d="M74 142q6 7 12 0q6 7 12 0q6 7 12 0q6 7 12 0M80 158q6 7 12 0q6 7 12 0q6 7 12 0" fill="none" stroke="#a5916e" stroke-width="3" stroke-linecap="round"/>
-    <path d="M46 70C58 58 74 52 92 52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".45"/>
-    <circle cx="71" cy="96" r="30" fill="#dccfb6"/><circle cx="129" cy="96" r="30" fill="#dccfb6"/>
-    <circle cx="71" cy="96" r="22" fill="#fff" stroke="#191612" stroke-width="5"/>
-    <circle cx="129" cy="96" r="22" fill="#fff" stroke="#191612" stroke-width="5"/>
-    <path d="M93 95q7-7 14 0" fill="none" stroke="#191612" stroke-width="5"/>
+    <path d="M46 70C58 58 74 52 92 52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".22"/>
+    <circle cx="71" cy="96" r="30" fill="#3c372d"/><circle cx="129" cy="96" r="30" fill="#3c372d"/>
+    <circle cx="71" cy="96" r="22" fill="#fff" stroke="#c3b191" stroke-width="5"/>
+    <circle cx="129" cy="96" r="22" fill="#fff" stroke="#c3b191" stroke-width="5"/>
+    <path d="M93 95q7-7 14 0" fill="none" stroke="#c3b191" stroke-width="5"/>
     <g class="m-look"><g class="m-eyes">
       <circle cx="71" cy="98" r="9" fill="#191612"/><circle cx="129" cy="98" r="9" fill="#191612"/>
       <circle cx="74.5" cy="94" r="3" fill="#fff"/><circle cx="132.5" cy="94" r="3" fill="#fff"/>
@@ -442,7 +444,7 @@ async function openStory(key){
   x.textAlign="left"; x.fillStyle="#191612"; x.font=`800 76px ${D}`; x.fillText("Còn bạn thì sao?",100,1640);
   x.fillStyle="#554e41"; x.font=`500 34px ${B}`; x.fillText("Làm quiz “What's your nerd type?”",100,1700); x.fillText("cùng Nerd Club nhé!",100,1748);
   const ms=$("mascotT").innerHTML.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ');
-  try{ const mi=await svgImg(ms); x.drawImage(mi,720,1430,320,320); }catch(e){}
+  try{ const mi=await svgImg(ms); x.drawImage(mi,730,1505,300,300); }catch(e){}
   c.toBlob(b=>{ storyBlob=b; storyName=`nerd-type-${t.name.toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"")}.png`; $("simg").src=URL.createObjectURL(b); $("snote").textContent="Đăng lên story và rủ bạn bè làm cùng nhé!"; },"image/png");
 }
 $("close").onclick=()=>$("modal").classList.remove("on");
